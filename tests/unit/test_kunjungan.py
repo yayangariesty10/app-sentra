@@ -14,8 +14,8 @@ def test_kunci_untuk_nama_tidak_valid_ditolak(halaman):
     with pytest.raises(ValueError):
         kunci_kunjungan(halaman)
 def test_post_menambah_satu(client):
-    client.post("/kunjungan/beranda")
-    client.post("/kunjungan/beranda")
+    assert client.post("/kunjungan/beranda").get_json()["total"] == 1
+    assert client.post("/kunjungan/beranda").get_json()["total"] == 2
 def test_get_halaman_baru_bernilai_nol(client):
     r = client.get("/kunjungan/produk")
     assert r.status_code == 200
