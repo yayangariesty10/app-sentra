@@ -21,3 +21,6 @@ htmlcov/
 .coverage
 coverage.xml
 laporan-*.xml
+htmlcov/
+.coverage
+coverage.xml

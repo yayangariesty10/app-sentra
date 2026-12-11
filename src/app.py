@@ -1,6 +1,7 @@
 import datetime
 import os
 import re
+
 import redis
 from flask import Flask, jsonify, request
 
@@ -62,6 +63,7 @@ def kunjungan(halaman):
     except redis.exceptions.RedisError:
         return jsonify(error="penyimpanan tidak tersedia"), 503
     return jsonify(halaman=halaman, total=total)
+
 
 if __name__ == "__main__":
     app.run(
